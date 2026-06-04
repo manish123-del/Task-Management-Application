@@ -1,11 +1,11 @@
-import axios from 'axios';
+import axios from "axios";
 
 const api = axios.create({
-  baseURL: 'http://localhost:4000/api',
+  baseURL: "http://localhost:4000/api",
 });
 
 api.interceptors.request.use((config) => {
-  const token = localStorage.getItem('task_manager_token');
+  const token = localStorage.getItem("task_manager_token");
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
   }
@@ -13,22 +13,22 @@ api.interceptors.request.use((config) => {
 });
 
 export async function login(credentials) {
-  const response = await api.post('/login', credentials);
+  const response = await api.post("/login", credentials);
   return response.data;
 }
 
 export async function registerUser(data) {
-  const response = await api.post('/register', data);
+  const response = await api.post("/register", data);
   return response.data;
 }
 
 export async function fetchTasks() {
-  const response = await api.get('/tasks');
+  const response = await api.get("/tasks");
   return response.data;
 }
 
 export async function createTask(task) {
-  const response = await api.post('/tasks', task);
+  const response = await api.post("/tasks", task);
   return response.data;
 }
 
